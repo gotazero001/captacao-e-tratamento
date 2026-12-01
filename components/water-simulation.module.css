@@ -1,0 +1,317 @@
+.scope :global(.simple-simulation) {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.scope :global(.simple-stepper) {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid #d2e0e1;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 10px 28px rgb(27 73 82 / .07);
+}
+
+.scope :global(.simple-step) {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  align-items: center;
+  flex-direction: column;
+  gap: .4rem;
+  padding: 0 .25rem;
+  border: 0;
+  color: #526974;
+  background: transparent;
+  cursor: pointer;
+}
+
+.scope :global(.simple-step:not(:last-child)::after) {
+  position: absolute;
+  top: 23px;
+  left: calc(50% + 28px);
+  width: calc(100% - 38px);
+  height: 2px;
+  background: #d4e2e3;
+  content: "";
+}
+
+.scope :global(.simple-step.is-complete:not(:last-child)::after) {
+  background: #27778d;
+}
+
+.scope :global(.simple-step-icon) {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 2px solid #ccdcde;
+  border-radius: 50%;
+  color: #54717a;
+  background: #f6f9f9;
+  transition: .2s ease;
+}
+
+.scope :global(.simple-step-icon svg) {
+  width: 19px;
+  height: 19px;
+}
+
+.scope :global(.simple-step.is-current .simple-step-icon),
+.scope :global(.simple-step.is-complete .simple-step-icon) {
+  border-color: #27778d;
+  color: #fff;
+  background: #27778d;
+}
+
+.scope :global(.simple-step-number) {
+  font-size: .65rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+.scope :global(.simple-step-title) {
+  font-size: .8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.scope :global(.simple-step.is-current .simple-step-title) {
+  color: #145568;
+}
+
+.scope :global(.simple-stage-card) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+  align-items: center;
+  gap: 2rem;
+  min-height: 270px;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid #d2e0e1;
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: 0 18px 46px rgb(27 73 82 / .09);
+}
+
+.scope :global(.simple-stage-copy) {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.scope :global(.simple-stage-eyebrow) {
+  margin: 0 0 .8rem;
+  color: #27778d;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.scope :global(.simple-stage-copy h3) {
+  margin: 0;
+  color: #122531;
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  line-height: 1.05;
+}
+
+.scope :global(.simple-stage-copy > p:last-child) {
+  max-width: 600px;
+  margin: 1rem 0 0;
+  color: #526974;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.scope :global(.simple-stage-visual) {
+  display: flex;
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 190px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: .75rem;
+  border-radius: 1.1rem;
+  color: #27778d;
+  background: linear-gradient(145deg, #e4f2f2, #f4f8f8);
+}
+
+.scope :global(.simple-stage-visual svg) {
+  width: 54px;
+  height: 54px;
+  stroke-width: 1.5;
+}
+
+.scope :global(.simple-stage-visual span) {
+  color: #365c67;
+  font-size: .85rem;
+  font-weight: 800;
+}
+
+.scope :global(.visual-descarte) {
+  color: #a66b3d;
+  background: #f8f0e9;
+}
+
+.scope :global(.visual-filtro) {
+  color: #6c5f9e;
+  background: #f0eef8;
+}
+
+.scope :global(.simple-stage-card .cistern-example) {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  margin: 0;
+}
+
+.scope :global(.simple-stage-card .cistern-example img) {
+  max-height: 220px;
+}
+
+.scope :global(.simple-stage-controls) {
+  display: flex;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #e2ebec;
+}
+
+.scope :global(.simple-nav-button) {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: 0 1rem;
+  border: 1px solid #b5cdcf;
+  border-radius: 999px;
+  color: #235866;
+  background: #edf5f5;
+  font-size: .82rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.scope :global(.simple-nav-button svg) {
+  width: 17px;
+  height: 17px;
+}
+
+.scope :global(.simple-nav-button:disabled) {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.scope :global(.simple-stage-counter) {
+  color: #6a838b;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.scope :global(.simulation-note) {
+  max-width: 1040px;
+  margin: 1.5rem auto 0;
+}
+
+@media (max-width: 640px) {
+  .scope :global(.simulation-section) {
+    padding: 4.5rem 1rem;
+  }
+
+  .scope :global(.simulation-intro h2) {
+    font-size: clamp(2.4rem, 12vw, 3.5rem);
+  }
+
+  .scope :global(.simulation-lead) {
+    font-size: .95rem;
+  }
+
+  .scope :global(.simple-stepper) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .3rem;
+    padding: .8rem;
+  }
+
+  .scope :global(.simple-step) {
+    display: grid;
+    grid-template-columns: 38px 32px 1fr;
+    justify-content: start;
+    justify-items: start;
+    gap: .7rem;
+    padding: .4rem;
+    text-align: left;
+  }
+
+  .scope :global(.simple-step:not(:last-child)::after) {
+    top: 43px;
+    left: 22px;
+    width: 2px;
+    height: 25px;
+  }
+
+  .scope :global(.simple-step-icon) {
+    width: 38px;
+    height: 38px;
+  }
+
+  .scope :global(.simple-step-icon svg) {
+    width: 17px;
+    height: 17px;
+  }
+
+  .scope :global(.simple-step-number) {
+    align-self: center;
+  }
+
+  .scope :global(.simple-step-title) {
+    align-self: center;
+    font-size: .9rem;
+    text-align: left;
+  }
+
+  .scope :global(.simple-stage-card) {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1.3rem;
+  }
+
+  .scope :global(.simple-stage-copy),
+  .scope :global(.simple-stage-visual),
+  .scope :global(.simple-stage-card .cistern-example) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .scope :global(.simple-stage-visual) {
+    min-height: 145px;
+  }
+
+  .scope :global(.simple-stage-card .cistern-example img) {
+    max-height: 240px;
+  }
+
+  .scope :global(.simple-stage-controls) {
+    grid-column: 1;
+    grid-row: auto;
+    gap: .35rem;
+  }
+
+  .scope :global(.simple-nav-button) {
+    gap: .35rem;
+    padding: 0 .75rem;
+    font-size: .75rem;
+  }
+}
