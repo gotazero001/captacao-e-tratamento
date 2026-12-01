@@ -107,6 +107,16 @@ export function WaterSimulation() {
           <div className="info-topline"><span>Como funciona</span><span className={`live-dot ${isPlaying ? "is-playing" : ""}`}>{isPlaying ? "● percurso automático" : "● escolha uma etapa"}</span></div>
           <div className="info-heading"><span className="info-index">{stage.number}</span><div><p className="info-kicker">Etapa do sistema</p><h3>{stage.title}</h3></div></div>
           <p className="info-description">{stage.description}</p>
+          {stage.id === "cisterna" && (
+            <figure className="cistern-example">
+              <img
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-fXiSLSOV66F6YjAq7kI2LNHUfEMgNT.png"
+                alt="Exemplo de cisterna caseira: tambor azul ligado às calhas por tubulações de PVC"
+                loading="lazy"
+              />
+              <figcaption>Exemplo de cisterna caseira com tambor e tubulações de PVC.</figcaption>
+            </figure>
+          )}
           <div className="stage-progress" aria-label={`Etapa ${activeStage + 1} de ${stages.length}`}>{stages.map((item, index) => <button key={item.id} onClick={() => { setActiveStage(index); setIsPlaying(false) }} className={activeStage === index ? "is-current" : ""} aria-label={`Selecionar ${item.title}`}><span /></button>)}</div>
           <div className="info-actions"><button className="simulation-control" onClick={() => setIsPlaying((current) => !current)}>{isPlaying ? "Pausar percurso" : "Continuar percurso"}</button><button className="reset-control" onClick={() => { setActiveStage(0); setIsPlaying(true) }} aria-label="Reiniciar simulação"><RotateCcw aria-hidden="true" /></button></div>
         </div>
