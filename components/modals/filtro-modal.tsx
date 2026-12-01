@@ -17,7 +17,7 @@ const Filtro3D = dynamic(
     ssr: false,
     loading: () => (
       <div className="w-full h-[280px] sm:h-[320px] bg-muted rounded-lg flex items-center justify-center">
-        <div className="animate-pulse text-muted-foreground text-sm">Carregando modelo 3D...</div>
+        <div className="animate-pulse text-slate-300 text-sm">Carregando modelo 3D...</div>
       </div>
     )
   }
@@ -110,33 +110,33 @@ const tutorialSteps = [
 export function FiltroModal({ open, onOpenChange }: FiltroModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl w-[calc(100%-2rem)] max-h-[85vh] overflow-y-auto mx-auto rounded-xl sm:rounded-2xl">
+      <DialogContent className="max-w-3xl w-[calc(100%-2rem)] max-h-[85vh] overflow-y-auto mx-auto rounded-xl sm:rounded-2xl bg-slate-950 text-slate-100">
         <DialogHeader>
           <div className="flex items-center gap-2 sm:gap-3">
             <div className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-primary/10 text-primary flex-shrink-0">
               <Filter className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="min-w-0">
-              <DialogTitle className="text-base sm:text-xl font-serif leading-tight">
+              <DialogTitle className="text-base sm:text-xl font-serif leading-tight text-slate-100">
                 Filtro de Carvão Ativado e Areia
               </DialogTitle>
-              <DialogDescription className="text-xs sm:text-sm">Purificação Física e Química</DialogDescription>
+              <DialogDescription className="text-xs sm:text-sm !text-slate-300">Purificação Física e Química</DialogDescription>
             </div>
           </div>
         </DialogHeader>
 
         <Tabs defaultValue="info" className="mt-4">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="info" className="text-xs sm:text-sm gap-1.5">
+          <TabsList className="grid w-full grid-cols-3 rounded-xl bg-slate-100 p-1">
+            <TabsTrigger value="info" className="text-xs sm:text-sm gap-1.5 !text-slate-700 hover:bg-white hover:!text-slate-950 focus-visible:ring-2 focus-visible:ring-sky-700 data-[state=active]:bg-slate-900 data-[state=active]:!text-white dark:data-[state=active]:bg-slate-900 dark:data-[state=active]:!text-white">
               <BookOpen className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Informações</span>
               <span className="sm:hidden">Info</span>
             </TabsTrigger>
-            <TabsTrigger value="tutorial" className="text-xs sm:text-sm gap-1.5">
+            <TabsTrigger value="tutorial" className="text-xs sm:text-sm gap-1.5 !text-slate-700 hover:bg-white hover:!text-slate-950 focus-visible:ring-2 focus-visible:ring-sky-700 data-[state=active]:bg-slate-900 data-[state=active]:!text-white dark:data-[state=active]:bg-slate-900 dark:data-[state=active]:!text-white">
               <Wrench className="w-3.5 h-3.5" />
               Tutorial
             </TabsTrigger>
-            <TabsTrigger value="3d" className="text-xs sm:text-sm gap-1.5">
+            <TabsTrigger value="3d" className="text-xs sm:text-sm gap-1.5 !text-slate-700 hover:bg-white hover:!text-slate-950 focus-visible:ring-2 focus-visible:ring-sky-700 data-[state=active]:bg-slate-900 data-[state=active]:!text-white dark:data-[state=active]:bg-slate-900 dark:data-[state=active]:!text-white">
               <Box className="w-3.5 h-3.5" />
               Modelo 3D
             </TabsTrigger>
@@ -147,7 +147,7 @@ export function FiltroModal({ open, onOpenChange }: FiltroModalProps) {
               <h3 className="font-semibold text-sm sm:text-base text-foreground mb-1.5 sm:mb-2">
                 Como Funciona?
               </h3>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                 O filtro utiliza o princípio da <strong>separação de misturas</strong>,
                 um conceito fundamental da Química. A água passa por camadas de
                 diferentes materiais que retêm impurezas progressivamente menores,
@@ -175,7 +175,7 @@ export function FiltroModal({ open, onOpenChange }: FiltroModalProps) {
                       <p className="font-medium text-xs sm:text-sm text-foreground">
                         {layer.name}
                       </p>
-                      <p className="text-[10px] sm:text-xs text-muted-foreground">
+                      <p className="text-[10px] sm:text-xs text-slate-300">
                         {layer.description}
                       </p>
                     </div>
@@ -189,7 +189,7 @@ export function FiltroModal({ open, onOpenChange }: FiltroModalProps) {
                 <h4 className="font-semibold text-xs sm:text-sm text-primary mb-1">
                   Filtragem Física
                 </h4>
-                <p className="text-[10px] sm:text-xs text-muted-foreground">
+                <p className="text-[10px] sm:text-xs text-slate-300">
                   As camadas de areia e pedras removem partículas sólidas por
                   peneiração, retendo sedimentos de diferentes tamanhos.
                 </p>
@@ -198,7 +198,7 @@ export function FiltroModal({ open, onOpenChange }: FiltroModalProps) {
                 <h4 className="font-semibold text-xs sm:text-sm text-accent mb-1">
                   Filtragem Química
                 </h4>
-                <p className="text-[10px] sm:text-xs text-muted-foreground">
+                <p className="text-[10px] sm:text-xs text-slate-300">
                   O carvão ativado adsorve moléculas de cloro, pesticidas e
                   compostos orgânicos através de suas microporos.
                 </p>
@@ -209,7 +209,7 @@ export function FiltroModal({ open, onOpenChange }: FiltroModalProps) {
           <TabsContent value="tutorial" className="space-y-4 mt-4">
             <div className="p-3 bg-primary/5 rounded-lg border border-primary/20">
               <h3 className="font-semibold text-sm text-primary mb-1">Tutorial Passo a Passo</h3>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-slate-300">
                 Aprenda a construir seu próprio filtro de carvão e areia com materiais simples.
               </p>
             </div>
@@ -228,7 +228,7 @@ export function FiltroModal({ open, onOpenChange }: FiltroModalProps) {
                       <h4 className="font-semibold text-sm sm:text-base text-foreground mb-1">
                         {item.title}
                       </h4>
-                      <p className="text-xs sm:text-sm text-muted-foreground mb-2">
+                      <p className="text-xs sm:text-sm text-slate-300 mb-2">
                         {item.description}
                       </p>
                       <div className="p-2 bg-amber-100 dark:bg-amber-950 rounded text-xs text-amber-900 dark:text-amber-100 border border-amber-200 dark:border-amber-800">
@@ -244,7 +244,7 @@ export function FiltroModal({ open, onOpenChange }: FiltroModalProps) {
               <h4 className="font-semibold text-xs sm:text-sm text-destructive mb-1">
                 Aviso Importante
               </h4>
-              <p className="text-[10px] sm:text-xs text-muted-foreground">
+              <p className="text-[10px] sm:text-xs text-slate-300">
                 Este filtro melhora a qualidade da água, mas não a torna potável.
                 Para consumo humano, a água ainda precisa ser fervida ou tratada com cloro.
               </p>
@@ -254,7 +254,7 @@ export function FiltroModal({ open, onOpenChange }: FiltroModalProps) {
           <TabsContent value="3d" className="space-y-4 mt-4">
             <div className="p-3 bg-primary/5 rounded-lg border border-primary/20">
               <h3 className="font-semibold text-sm text-primary mb-1">Modelo 3D Interativo</h3>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-slate-300">
                 Explore o modelo 3D do filtro. Arraste para rotacionar e use o scroll para dar zoom.
               </p>
             </div>
@@ -264,7 +264,7 @@ export function FiltroModal({ open, onOpenChange }: FiltroModalProps) {
             <div className="grid gap-2 sm:grid-cols-2">
               <div className="p-3 bg-muted rounded-lg">
                 <h4 className="font-semibold text-xs text-foreground mb-1">Camadas (de cima para baixo)</h4>
-                <ul className="text-xs text-muted-foreground space-y-1">
+                <ul className="text-xs text-slate-300 space-y-1">
                   <li>• Carvão ativado (preto)</li>
                   <li>• Areia fina (amarelo claro)</li>
                   <li>• Areia grossa (amarelo)</li>
@@ -274,7 +274,7 @@ export function FiltroModal({ open, onOpenChange }: FiltroModalProps) {
               </div>
               <div className="p-3 bg-muted rounded-lg">
                 <h4 className="font-semibold text-xs text-foreground mb-1">Princípio de Funcionamento</h4>
-                <ul className="text-xs text-muted-foreground space-y-1">
+                <ul className="text-xs text-slate-300 space-y-1">
                   <li>1. Água entra pelo topo</li>
                   <li>2. Carvão adsorve químicos</li>
                   <li>3. Areias filtram partículas</li>

@@ -17,7 +17,7 @@ const Cisterna3D = dynamic(
     ssr: false,
     loading: () => (
       <div className="w-full h-[280px] sm:h-[320px] bg-muted rounded-lg flex items-center justify-center">
-        <div className="animate-pulse text-muted-foreground text-sm">Carregando modelo 3D...</div>
+        <div className="animate-pulse text-slate-300 text-sm">Carregando modelo 3D...</div>
       </div>
     )
   }
@@ -86,33 +86,33 @@ const tutorialSteps = [
 export function CisternaModal({ open, onOpenChange }: CisternaModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl w-[calc(100%-2rem)] max-h-[85vh] overflow-y-auto mx-auto rounded-xl sm:rounded-2xl">
+      <DialogContent className="max-w-3xl w-[calc(100%-2rem)] max-h-[85vh] overflow-y-auto mx-auto rounded-xl sm:rounded-2xl bg-slate-950 text-slate-100">
         <DialogHeader>
           <div className="flex items-center gap-2 sm:gap-3">
             <div className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-primary/10 text-primary flex-shrink-0">
               <Droplets className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="min-w-0">
-              <DialogTitle className="text-base sm:text-xl font-serif">
+              <DialogTitle className="text-base sm:text-xl font-serif text-slate-100">
                 Cisterna de Baixo Custo
               </DialogTitle>
-              <DialogDescription className="text-xs sm:text-sm">DIY - Faça Você Mesmo</DialogDescription>
+              <DialogDescription className="text-xs sm:text-sm !text-slate-300">DIY - Faça Você Mesmo</DialogDescription>
             </div>
           </div>
         </DialogHeader>
 
         <Tabs defaultValue="info" className="mt-4">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="info" className="text-xs sm:text-sm gap-1.5">
+          <TabsList className="grid w-full grid-cols-3 rounded-xl bg-slate-100 p-1">
+            <TabsTrigger value="info" className="text-xs sm:text-sm gap-1.5 !text-slate-700 hover:bg-white hover:!text-slate-950 focus-visible:ring-2 focus-visible:ring-sky-700 data-[state=active]:bg-slate-900 data-[state=active]:!text-white dark:data-[state=active]:bg-slate-900 dark:data-[state=active]:!text-white">
               <BookOpen className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Informações</span>
               <span className="sm:hidden">Info</span>
             </TabsTrigger>
-            <TabsTrigger value="tutorial" className="text-xs sm:text-sm gap-1.5">
+            <TabsTrigger value="tutorial" className="text-xs sm:text-sm gap-1.5 !text-slate-700 hover:bg-white hover:!text-slate-950 focus-visible:ring-2 focus-visible:ring-sky-700 data-[state=active]:bg-slate-900 data-[state=active]:!text-white dark:data-[state=active]:bg-slate-900 dark:data-[state=active]:!text-white">
               <Wrench className="w-3.5 h-3.5" />
               Tutorial
             </TabsTrigger>
-            <TabsTrigger value="3d" className="text-xs sm:text-sm gap-1.5">
+            <TabsTrigger value="3d" className="text-xs sm:text-sm gap-1.5 !text-slate-700 hover:bg-white hover:!text-slate-950 focus-visible:ring-2 focus-visible:ring-sky-700 data-[state=active]:bg-slate-900 data-[state=active]:!text-white dark:data-[state=active]:bg-slate-900 dark:data-[state=active]:!text-white">
               <Box className="w-3.5 h-3.5" />
               Modelo 3D
             </TabsTrigger>
@@ -121,7 +121,7 @@ export function CisternaModal({ open, onOpenChange }: CisternaModalProps) {
           <TabsContent value="info" className="space-y-4 sm:space-y-6 mt-4">
             <div>
               <h3 className="font-semibold text-sm sm:text-base text-foreground mb-1.5 sm:mb-2">O que é?</h3>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                 A cisterna de baixo custo é um reservatório simples para armazenar
                 água da chuva, construído com materiais acessíveis e reutilizados.
                 É uma solução democrática que permite que famílias de diferentes
@@ -137,7 +137,7 @@ export function CisternaModal({ open, onOpenChange }: CisternaModalProps) {
                 {materials.map((material) => (
                   <li key={material} className="flex items-start gap-2 text-xs sm:text-sm">
                     <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent flex-shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">{material}</span>
+                    <span className="text-slate-300">{material}</span>
                   </li>
                 ))}
               </ul>
@@ -151,14 +151,14 @@ export function CisternaModal({ open, onOpenChange }: CisternaModalProps) {
                 {benefits.map((benefit) => (
                   <li key={benefit} className="flex items-start gap-2 text-xs sm:text-sm">
                     <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">{benefit}</span>
+                    <span className="text-slate-300">{benefit}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
             <div className="p-3 sm:p-4 bg-muted rounded-lg">
-              <p className="text-xs sm:text-sm text-muted-foreground">
+              <p className="text-xs sm:text-sm text-slate-300">
                 <strong className="text-foreground">Dica:</strong> Uma cisterna de
                 1000 litros pode suprir as necessidades de uma família para
                 atividades como limpeza, irrigação e descarga sanitária por
@@ -170,7 +170,7 @@ export function CisternaModal({ open, onOpenChange }: CisternaModalProps) {
           <TabsContent value="tutorial" className="space-y-4 mt-4">
             <div className="p-3 bg-primary/5 rounded-lg border border-primary/20">
               <h3 className="font-semibold text-sm text-primary mb-1">Tutorial Passo a Passo</h3>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-slate-300">
                 Siga estas etapas para construir sua própria cisterna de baixo custo.
               </p>
             </div>
@@ -189,7 +189,7 @@ export function CisternaModal({ open, onOpenChange }: CisternaModalProps) {
                       <h4 className="font-semibold text-sm sm:text-base text-foreground mb-1">
                         {item.title}
                       </h4>
-                      <p className="text-xs sm:text-sm text-muted-foreground mb-2">
+                      <p className="text-xs sm:text-sm text-slate-300 mb-2">
                         {item.description}
                       </p>
                       <div className="p-2 bg-amber-100 dark:bg-amber-950 rounded text-xs text-amber-900 dark:text-amber-100 border border-amber-200 dark:border-amber-800">
@@ -205,7 +205,7 @@ export function CisternaModal({ open, onOpenChange }: CisternaModalProps) {
           <TabsContent value="3d" className="space-y-4 mt-4">
             <div className="p-3 bg-primary/5 rounded-lg border border-primary/20">
               <h3 className="font-semibold text-sm text-primary mb-1">Modelo 3D Interativo</h3>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-slate-300">
                 Explore o modelo 3D da cisterna. Arraste para rotacionar e use o scroll para dar zoom.
               </p>
             </div>
@@ -215,7 +215,7 @@ export function CisternaModal({ open, onOpenChange }: CisternaModalProps) {
             <div className="grid gap-2 sm:grid-cols-2">
               <div className="p-3 bg-muted rounded-lg">
                 <h4 className="font-semibold text-xs text-foreground mb-1">Componentes Principais</h4>
-                <ul className="text-xs text-muted-foreground space-y-1">
+                <ul className="text-xs text-slate-300 space-y-1">
                   <li>• Caixa d'água de 1000L (azul)</li>
                   <li>• Base de concreto (cinza)</li>
                   <li>• Calha de entrada (metal)</li>
@@ -224,7 +224,7 @@ export function CisternaModal({ open, onOpenChange }: CisternaModalProps) {
               </div>
               <div className="p-3 bg-muted rounded-lg">
                 <h4 className="font-semibold text-xs text-foreground mb-1">Fluxo da Água</h4>
-                <ul className="text-xs text-muted-foreground space-y-1">
+                <ul className="text-xs text-slate-300 space-y-1">
                   <li>1. Chuva cai no telhado</li>
                   <li>2. Água escoa pelas calhas</li>
                   <li>3. Passa pelo filtro de tela</li>
