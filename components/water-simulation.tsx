@@ -11,6 +11,11 @@ const stages = [
     title: "Chuva no telhado",
     shortTitle: "Telhado",
     description: "A água da chuva cai sobre o telhado. Mantê-lo limpo ajuda a reduzir folhas, poeira e outros resíduos que chegam ao sistema.",
+    image: {
+      src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-kWyrZK8BTFkTgOQBPMumpnfOrlHV8e.png",
+      alt: "Chuva escorrendo por telhas de barro até uma calha",
+      caption: "Exemplo de telhado inclinado conduzindo a água da chuva para a calha.",
+    },
     icon: CloudRain,
   },
   {
@@ -19,6 +24,11 @@ const stages = [
     title: "Calhas e condutores",
     shortTitle: "Calhas",
     description: "As calhas recolhem a água do telhado e os tubos conduzem o fluxo para a próxima etapa.",
+    image: {
+      src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image.png-1WsoqSS772Fsbv0OvgDGCB4gkQmUxY.webp",
+      alt: "Calha branca conectada a um tubo condutor de água da chuva",
+      caption: "Exemplo de calha ligada ao tubo que conduz a água até o sistema.",
+    },
     icon: Waves,
   },
   {
@@ -27,6 +37,11 @@ const stages = [
     title: "Descarte da primeira água",
     shortTitle: "Descarte",
     description: "A primeira água da chuva pode carregar sujeira acumulada no telhado. O sistema de descarte separa esse início do restante da água captada.",
+    image: {
+      src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-d1VRTVggh0KkUYZBcN1VxtwCgX5OQH.png",
+      alt: "Tubo vertical azul-esverdeado de descarte inicial conectado à tubulação da cisterna",
+      caption: "Exemplo de tubo de descarte inicial, que separa a primeira água da chuva.",
+    },
     icon: ShieldCheck,
   },
   {
@@ -35,6 +50,11 @@ const stages = [
     title: "Filtro",
     shortTitle: "Filtro",
     description: "A água passa por camadas filtrantes que ajudam a reter partículas. Filtrar não torna a água potável: o tratamento deve ser adequado ao uso pretendido.",
+    image: {
+      src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-vzkm8VrVf1WqjcT4YwaUDN828d8vkB.png",
+      alt: "Peça de PVC com tela filtrante verde usada para reter resíduos",
+      caption: "Exemplo de tela instalada em uma peça de PVC para reter resíduos maiores.",
+    },
     icon: Filter,
   },
   {
@@ -43,6 +63,11 @@ const stages = [
     title: "Armazenamento na cisterna",
     shortTitle: "Cisterna",
     description: "Depois das etapas anteriores, a água é guardada em um recipiente fechado e protegido da luz e de contaminantes. Pode ser aproveitada para usos não potáveis, como limpeza e irrigação.",
+    image: {
+      src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-fXiSLSOV66F6YjAq7kI2LNHUfEMgNT.png",
+      alt: "Cisterna caseira feita com um tambor azul conectado a tubulações de PVC",
+      caption: "Exemplo de cisterna caseira com tambor e tubulações de PVC.",
+    },
     icon: Droplets,
   },
 ]
@@ -90,14 +115,10 @@ export function WaterSimulation() {
             <h3>{stage.title}</h3>
             <p>{stage.description}</p>
           </div>
-          {stage.id === "cisterna" ? (
-            <figure className="cistern-example">
-              <img
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-fXiSLSOV66F6YjAq7kI2LNHUfEMgNT.png"
-                alt="Cisterna caseira feita com um tambor azul conectado a tubulações de PVC"
-                loading="lazy"
-              />
-              <figcaption>Exemplo de cisterna caseira com tambor e tubulações de PVC.</figcaption>
+          {stage.image ? (
+            <figure className="stage-example">
+              <img src={stage.image.src} alt={stage.image.alt} loading="lazy" />
+              <figcaption>{stage.image.caption}</figcaption>
             </figure>
           ) : (
             <div className={`simple-stage-visual visual-${stage.id}`} aria-hidden="true">
