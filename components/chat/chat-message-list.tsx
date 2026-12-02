@@ -23,7 +23,7 @@ export function ChatMessageList({ messages }: ChatMessageListProps) {
           <div key={message.id} className={`flex ${isUser ? "justify-end" : "justify-start"}`}>
             <p
               className={`max-w-[85%] sm:max-w-[75%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm sm:text-base leading-relaxed ${
-                isUser ? "bg-primary text-primary-foreground" : "bg-muted text-foreground"
+                isUser ? "bg-primary text-primary-foreground" : "bg-card text-card-foreground"
               }`}
             >
               {message.content || "Digitando…"}

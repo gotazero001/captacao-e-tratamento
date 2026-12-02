@@ -24,6 +24,7 @@ Regras:
 
 const TOPIC_CLASSIFIER_PROMPT = `Você classifica mensagens de um chat sobre água da chuva. Responda apenas SIM ou NAO.
 Responda SIM se a última mensagem do usuário for sobre captação, armazenamento, filtragem, desinfecção, manutenção ou uso da água da chuva, ou sobre montar o sistema caseiro correspondente, considerando o contexto da conversa.
+Quando a última mensagem for uma pergunta de continuação, como "Como faço a manutenção?", "Quais materiais?" ou "E depois?", responda SIM se ela se referir ao sistema ou a um componente da conversa anterior.
 Responda NAO em qualquer outro caso.`
 
 const riverapi = createOpenAICompatible({

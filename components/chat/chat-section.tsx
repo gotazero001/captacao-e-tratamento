@@ -43,7 +43,7 @@ export function ChatSection() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          messages: history.map(({ role, content }) => ({ role, content })),
+          messages: history.slice(-12).map(({ role, content }) => ({ role, content: content.slice(0, 1000) })),
         }),
       })
 
@@ -100,7 +100,7 @@ export function ChatSection() {
           >
             Tire suas dúvidas
           </h2>
-          <p className="mt-3 sm:mt-4 text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto text-pretty">
+          <p className="mt-3 sm:mt-4 text-sm sm:text-base text-slate-300 max-w-2xl mx-auto text-pretty">
             Pergunte como montar a captação e o tratamento de água da chuva, passo a passo.
           </p>
         </div>
